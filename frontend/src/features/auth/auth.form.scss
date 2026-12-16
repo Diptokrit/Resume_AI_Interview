@@ -21,6 +21,8 @@ main{
         gap: 0.75rem;
     }
 
+
+
     .input-group{
         display: flex;
         flex-direction: column;
@@ -37,5 +39,8 @@ main{
         }
     }
 
-
+    a{
+        color: rgb(5, 243, 243);
+        text-decoration: none;
+    }
 }

@@ -1,0 +1,19 @@
+4 Layer Architecture (React based projects).
+
+UI
+=>component
+=>pages
+
+Hook
+=> for managing state and api layers
+=> hooks
+
+State
+=> data store
+=> auth.context.jsx
+    => ai.context.jsx
+
+API
+=> for communication with backend
+=> services
+    =>auth.api.js
