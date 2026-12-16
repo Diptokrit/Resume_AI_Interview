@@ -1,0 +1,30 @@
+.button{
+
+    border: none;
+    outline: none;
+    padding-inline: 1.5rem;
+    padding-block: 0.75rem;
+    border-radius: 1rem;
+
+    transition: all 0.4s ease-in-out;
+
+
+    &.primary-button{
+    background-color: rgb(37, 226, 243);
+
+    color: rgb(42, 44, 92);
+
+    &:active{
+        transform: scale(0.9)
+    }  
+}
+
+    &.primary-button:hover{
+    background-color: rgb(77, 174, 83);
+    color: aliceblue;
+}
+
+}
+
+
+

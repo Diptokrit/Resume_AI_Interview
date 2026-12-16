@@ -1,8 +1,11 @@
 const userModel = require("../models/user.model")
 
+
 const bcrypt = require("bcryptjs")
 
+
 const jwt = require("jsonwebtoken")
+const tokenBlacklistModel = require("../models/blacklist.model")
 
 /**
  * @name registerUserController
@@ -37,7 +40,7 @@ async function registerUserController(req, res){
 
     /* Trying for hashing */
 
-    const hash = await userModel.create(password, 10)
+    const hash = await bcrypt.hash(password, 10)
 
     /* Created a user */
 
@@ -90,7 +93,7 @@ async function loginUserController(req,res){
     const{email , password} = req.body
 
     //Now we will check wether any user exists or not with that email account
-    const user = await userModel.findone("email")
+    const user = await userModel.findOne({ email })
 
 
     //if the User does not exist 
@@ -135,8 +138,53 @@ async function loginUserController(req,res){
 
 }
 
+/**
+ * @name logoutuSERcONTROLLER
+ * @description clear token from the user and add the token in blacklist
+ * @access public 
+ */
+
+
+async function logoutUserController(req,res){
+    const token = req.cookies.token
+
+    if(token){
+        await tokenBlacklistModel.create("token")
+    }
+
+    res.clearCookie("token")
+
+    res.status(200).json({
+        message: "User logged out sucessfully"
+    })
+}
+
+/**
+ * @name getMeController
+ * @description get the current logged in user details.
+ * @access private
+ */
+
+async function getMeController(req,res){
+    const user = await userModel.findById(req.user.id)
+
+    res.status(200).json({
+        message: "User details fetched successfully",
+        user:{
+            id: user._id,
+            username: user.username,
+            email: user.email
+        }
+        
+    })
+}
+
+
+
 
 module.exports = {
     registerUserController,
-    loginUserController
+    loginUserController,
+    logoutUserController,
+    getMeController
 }
