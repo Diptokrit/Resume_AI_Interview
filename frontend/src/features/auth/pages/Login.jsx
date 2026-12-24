@@ -6,13 +6,16 @@ import { useAuth } from '../hooks/useAuth'
 const Login = () =>   {
 
   const {loading, handleLogin } = useAuth()
-
+  const navigate = useNavigate()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    handleLogin({email,password})
+    await handleLogin({email,password})
+    navigate('/')
+    
+
   }
 if(loading){
   return (<main><h1>Loading......</h1></main>)
@@ -35,7 +38,7 @@ if(loading){
           <div className="input-group">
             <label htmlFor="password">Password</label>
             <input 
-            onChnage = {(e) => setPassword(e.target.value)} type="password" id = "password" name= "password" placeholder ="Enter password"/>
+            onChange = {(e) => setPassword(e.target.value)} type="password" id = "password" name= "password" placeholder ="Enter password"/>
           </div>
 
           <button className="button primary-button">Login</button>

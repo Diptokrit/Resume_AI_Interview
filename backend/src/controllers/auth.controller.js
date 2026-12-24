@@ -1,9 +1,5 @@
 const userModel = require("../models/user.model")
-
-
 const bcrypt = require("bcryptjs")
-
-
 const jwt = require("jsonwebtoken")
 const tokenBlacklistModel = require("../models/blacklist.model")
 
@@ -99,7 +95,7 @@ async function loginUserController(req,res){
     //if the User does not exist 
     if(!user){
 
-        return res.status(400).json({
+        return res.status(401).json({
             message: "Invalid email or password"
         })
 
@@ -110,7 +106,7 @@ async function loginUserController(req,res){
 
     //FOR INCORRECT PASSWORD
     if(!isPasswordValid){
-        return res.status(404).json({
+        return res.status(401).json({
             message: "Invalid email or password",
         })
     }

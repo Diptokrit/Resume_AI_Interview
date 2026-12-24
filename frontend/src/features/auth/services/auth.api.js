@@ -8,10 +8,10 @@ const api = axios.create({
 })
 
 //Handling the register api 
-export async function register({ username, email, password}){
+export async function register({ name, email, password}){
     try{
-        const response = await axios.post("api/auth/register", {
-            username, email, password
+        const response = await api.post("/api/auth/register", {
+            username: name, email, password
         })
 
         return response.data
@@ -20,18 +20,25 @@ export async function register({ username, email, password}){
 }
 }
 
+
+
+
 //Handling the login api
 
 export async function login({email, password}){
     try{
-        const response = await api.post("api/auth/login", {
+        const response = await api.post("/api/auth/login", {
             email, password
         })
+        return response.data
     }catch (err){
         console.log(err);
 
     }
 }
+
+
+
 
 //handling logout api
 export async function logout(){
@@ -44,11 +51,14 @@ export async function logout(){
 }
 }
 
+
+
+
 //handling getme api(user details)
 
 export async function getMe(){
     try{
-        const response = await api.get("/api/auth/getMe")
+        const response = await api.get("/api/auth/get-me")
         return response.data
 }catch(err){
     console.log(err);
