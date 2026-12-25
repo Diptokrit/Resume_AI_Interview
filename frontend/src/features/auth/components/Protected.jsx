@@ -1,3 +1,5 @@
+/* this is a wrapper which whenever we put around a page it gets protected*/
+
 import { Navigate } from 'react-router'
 import { useAuth } from "../hooks/useAuth"
 import React from 'react'
